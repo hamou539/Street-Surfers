@@ -23,13 +23,18 @@ window.addEventListener('resize', resizeCanvas);
 // Lane System (3 lanes like Subway Surfers)
 const LANES = [-1, 0, 1]; // Left, Center, Right
 const LANE_WIDTH = 120;
-const GROUND_Y = canvas.height * 0.75;
+// Dynamic ground Y - calculated per frame
 
+
+// Get ground Y position based on canvas height
+function getGroundY() {
+    return canvas.height * 0.75;
+}
 // Player Character
 const player = {
     lane: 1, // Start in center lane (index 1)
     x: 0,
-    y: GROUND_Y,
+    y: 0,
     width: 50,
     height: 80,
     velocityY: 0,
@@ -43,7 +48,7 @@ const player = {
     
     reset() {
         this.lane = 1;
-        this.y = GROUND_Y;
+        this.y = getGroundY();
         this.velocityY = 0;
         this.isJumping = false;
         this.isRolling = false;
@@ -97,8 +102,9 @@ const player = {
             this.velocityY += this.gravity;
             this.y += this.velocityY;
             
+            const GROUND_Y = getGroundY();
             if (this.y >= GROUND_Y) {
-                this.y = GROUND_Y;
+                this.y = getGroundY();
                 this.isJumping = false;
                 this.velocityY = 0;
             }
@@ -178,17 +184,17 @@ class Obstacle {
         if (type === 'train') {
             this.width = 100;
             this.height = 120;
-            this.y = GROUND_Y;
+            this.y = getGroundY();
             this.color = '#c41e3a';
         } else if (type === 'barrier') {
             this.width = 100;
             this.height = 60;
-            this.y = GROUND_Y;
+            this.y = getGroundY();
             this.color = '#ff9500';
         } else if (type === 'lowBarrier') {
             this.width = 100;
             this.height = 40;
-            this.y = GROUND_Y;
+            this.y = getGroundY();
             this.color = '#ff6b35';
         }
     }
