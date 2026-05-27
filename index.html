@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Subway Runner</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            overflow: hidden; 
+            background: #1a1a1a; 
+            font-family: 'Arial Black', Arial, sans-serif;
+            touch-action: none;
+        }
+        canvas { display: block; }
+        
+        /* UI Overlay */
+        #uiLayer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        /* Score Display */
+        #scoreDisplay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 24px;
+            text-shadow: 3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+        }
+        
+        #coinDisplay {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #ffd700;
+            font-size: 24px;
+            text-shadow: 2px 2px 0 #000;
+        }
+        
+        /* Start Screen */
+        #startScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            pointer-events: auto;
+        }
+        
+        #startScreen h1 {
+            color: white;
+            font-size: 64px;
+            text-shadow: 4px 4px 0 #000;
+            margin-bottom: 20px;
+        }
+        
+        #startScreen p {
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 40px;
+            text-align: center;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            font-size: 28px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Game Over Screen */
+        #gameOverScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            pointer-events: auto;
+        }
+        
+        #gameOverScreen h2 {
+            color: #ff4757;
+            font-size: 56px;
+            text-shadow: 3px 3px 0 #000;
+            margin-bottom: 30px;
+        }
+        
+        #finalScore, #highScore {
+            color: white;
+            font-size: 32px;
+            margin: 10px 0;
+            text-shadow: 2px 2px 0 #000;
+        }
+        
+        .controls-info {
+            margin-top: 40px;
+            color: rgba(255,255,255,0.8);
+            font-size: 16px;
+            text-align: center;
+        }
+        
+        .key {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 5px;
+            margin: 2px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+    
+    <div id="uiLayer">
+        <div id="scoreDisplay">Score: 0</div>
+        <div id="coinDisplay">🪙 0</div>
+    </div>
+    
+    <div id="startScreen">
+        <h1>SUBWAY RUNNER</h1>
+        <p>Dodge trains, jump over barriers, roll under obstacles, and collect coins!<br>
+        How far can you run?</p>
+        <button class="btn" id="startBtn">PLAY</button>
+        <div class="controls-info">
+            <p><span class="key">←</span> <span class="key">→</span> or <span class="key">A</span> <span class="key">D</span> to move</p>
+            <p><span class="key">↑</span> or <span class="key">W</span> or <span class="key">SPACE</span> to jump</p>
+            <p><span class="key">↓</span> or <span class="key">S</span> to roll</p>
+            <p>Swipe on mobile!</p>
+        </div>
+    </div>
+    
+    <div id="gameOverScreen">
+        <h2>GAME OVER</h2>
+        <div id="finalScore">Score: 0</div>
+        <div id="highScore">Best: 0</div>
+        <button class="btn" id="restartBtn" style="margin-top: 30px;">PLAY AGAIN</button>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
